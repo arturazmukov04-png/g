@@ -1,0 +1,9 @@
+{
+  "key.category.automace.main": "Auto Mace",
+  "key.automace.toggle": "Включить/выключить Auto Mace",
+  "automace.on": "[AutoMace] Включён",
+  "automace.off": "[AutoMace] Выключен",
+  "key.automace.stunslam": "Включить/выключить Stun Slam",
+  "automace.stunslam.on": "[AutoMace] Stun Slam включён",
+  "automace.stunslam.off": "[AutoMace] Stun Slam выключен"
+}
