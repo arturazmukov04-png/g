@@ -1,0 +1,26 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Arrange files
+        run: |
+          grep -q stunSlam AutoMaceConfig.java || { echo "Old files: no Stun Slam"; exit 1; }
+          mkdir -p src/main/java/com/example/automace src/main/resources/assets/automace/lang
+          mv AutoMaceClient.java AutoMaceConfig.java src/main/java/com/example/automace/
+          mv fabric.mod.json src/main/resources/
+          mv en_us.json ru_ru.json src/main/resources/assets/automace/lang/
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.8.2'
+      - run: gradle build --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: automace
+          path: build/libs/*.jar
